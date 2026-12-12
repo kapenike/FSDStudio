@@ -46,8 +46,14 @@ function variableInputCaretInsert(parent, child) {
 		if (children[i].nodeType === Node.TEXT_NODE) {
 			parent.replaceChild(createPathRealEntry(children[i].textContent), children[i]);
 		}
-		let text_node = children[i].childNodes[0];
-		offset += text_node.length;
+		let text_node = null;
+		if (children[i].childNodes.length == 1) {
+			text_node = children[i].childNodes[0];
+			offset += text_node.length;
+		} else {
+			text_node = children[i].childNodes[1];
+			offset += children[i].childNodes[0].childNodes[0].length + text_node.length;
+		}
 		if (offset >= GLOBAL.ui.variable_input_caret.position) {
 			let pos = text_node.length - (offset - GLOBAL.ui.variable_input_caret.position);
 			if (pos == 0) {
