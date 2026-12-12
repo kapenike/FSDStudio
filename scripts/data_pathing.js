@@ -152,7 +152,7 @@ function splitDatasettersFromList(form) {
 				// move direct value setting to dataset push list
 				form.pinpoint_dataset_updates.push(JSON.stringify({
 					source: stripPointer(key),
-					value: form[key].toString()
+					value: String(form[key])
 				}));
 				delete form[key];
 			} else {
@@ -161,7 +161,7 @@ function splitDatasettersFromList(form) {
 				if (sub_reference) {
 					form.pinpoint_dataset_updates.push(JSON.stringify({
 						source: stripPointer(sub_reference),
-						value: form[key].toString()
+						value: String(form[key])
 					}));
 					delete form[key];
 				}
@@ -227,7 +227,7 @@ function handleCreaterDeleterSetting(form, key) {
 		if (typeof data[key] === 'undefined') {
 			data[key] = '';
 		} else if (typeof data[key] !== 'string') {
-			data[key] = data[key].toString();
+			data[key] = String(data[key]);
 		}
 	});
 
@@ -266,7 +266,7 @@ function getDepthComparisonValue(value, inc = null) {
 
 function getRealVariableParts(value) {
 	if (typeof value !== 'string') {
-		value = value == null ? '' : value.toString();
+		value = value == null ? '' : String(value);
 	}
 	let return_data = [];
 	let split = value.replaceAll('$var$','$delimiter$').replaceAll('$/var$','$delimiter$').split('$delimiter$');	
@@ -487,7 +487,7 @@ function getRealValue(value, depth = null, base_path = GLOBAL.active_project.dat
 		// if string, depth is null (not a depth comparison) and if is_head (root path node for final return) check for eval condition
 		if (typeof return_value === 'string' && (depth == null && is_head)) {
 			if (return_value.slice(0,6) == 'eval::') {
-				return_value = eval(return_value.slice(6)).toString();
+				return_value = String(eval(return_value.slice(6)));
 			}
 		}
 		
@@ -498,10 +498,10 @@ function getRealValue(value, depth = null, base_path = GLOBAL.active_project.dat
 		// allow eval on flat string
 		if (typeof value === 'string') {
 			if (value.slice(0,6) == 'eval::') {
-				value = eval(value.slice(6)).toString();
+				value = String(eval(value.slice(6)));
 			} else if (value.slice(0,5) == 'obj::') {
 				// special case to convert eval string into expected object
-				value = getRealValue(eval(value.slice(5)).toString());
+				value = getRealValue(string(eval(value.slice(5))));
 			}
 		}
 		

@@ -294,7 +294,7 @@ class parrygg extends integration {
 					};
 					
 					for (let i=0; i<2; i++) {
-						bracket_entry['team_'+(i+1)+'_score'] = match.slots?.[i]?.score || '0';
+						bracket_entry['team_'+(i+1)+'_score'] = String(match.slots?.[i]?.score || '0');
 						for (let i2=0; i2<team_size_lookup; i2++) {
 							let team = i == 0 ? team_1 : team_2;
 							bracket_entry['team_'+(i+1)+'_player_'+(i2+1)] = (team?.[i2]?.id
